@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Class Detail — EduConnect Sri Lanka</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css"/>
+  <style>
+    .detail-hero { background: var(--navy); padding: 3rem 2.5rem; color: white; }
+    .breadcrumb { font-size: 0.82rem; color: rgba(255,255,255,0.5); margin-bottom: 1rem; }
+    .breadcrumb a { color: rgba(255,255,255,0.6); }
+    .breadcrumb a:hover { color: var(--teal); }
+    .detail-hero h1 { font-family: 'DM Serif Display', serif; font-size: 2.2rem; margin-bottom: 0.5rem; }
+    .detail-hero-meta { display: flex; gap: 1.5rem; flex-wrap: wrap; font-size: 0.88rem; color: rgba(255,255,255,0.7); margin-top: 0.8rem; }
+    .detail-hero-meta span { display: flex; align-items: center; gap: 0.3rem; }
+
+    .detail-layout { display: flex; gap: 2rem; padding: 2.5rem; max-width: 1200px; margin: 0 auto; align-items: flex-start; }
+
+    .detail-main { flex: 1; display: flex; flex-direction: column; gap: 1.5rem; }
+
+    .detail-card { background: white; border: 1px solid var(--border); border-radius: var(--radius); padding: 1.8rem; }
+    .detail-card h3 { font-size: 1.05rem; font-weight: 700; color: var(--navy); margin-bottom: 1.2rem; padding-bottom: 0.8rem; border-bottom: 1px solid var(--border); }
+
+    .about-text { font-size: 0.93rem; color: var(--muted); line-height: 1.8; }
+
+    .teacher-row { display: flex; gap: 1.2rem; align-items: center; }
+    .teacher-avatar { width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(135deg, var(--teal), var(--navy)); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0; }
+    .teacher-info h4 { font-size: 1rem; font-weight: 700; color: var(--navy); }
+    .teacher-info p { font-size: 0.85rem; color: var(--muted); margin-top: 0.2rem; }
+    .teacher-badge { display: inline-block; background: var(--teal-light); color: var(--teal); font-size: 0.75rem; font-weight: 600; padding: 0.2rem 0.6rem; border-radius: 999px; margin-top: 0.4rem; }
+
+    .schedule-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 0.8rem; }
+    .schedule-slot { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 0.8rem; text-align: center; }
+    .schedule-slot .day { font-weight: 700; font-size: 0.85rem; color: var(--navy); }
+    .schedule-slot .time { font-size: 0.8rem; color: var(--muted); margin-top: 0.2rem; }
+    .schedule-slot.available { border-color: var(--teal); background: var(--teal-light); }
+    .schedule-slot.available .day { color: var(--teal); }
+
+    .what-learn { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+    .learn-item { display: flex; gap: 0.5rem; font-size: 0.88rem; color: var(--text); align-items: flex-start; }
+    .learn-item::before { content: "✓"; color: var(--teal); font-weight: 700; flex-shrink: 0; margin-top: 0.05rem; }
+
+    .review-summary { display: flex; gap: 2rem; align-items: center; margin-bottom: 1.5rem; }
+    .rating-big { font-family: 'DM Serif Display', serif; font-size: 3.5rem; color: var(--navy); line-height: 1; }
+    .rating-stars { font-size: 1.1rem; margin: 0.3rem 0; }
+    .rating-count { font-size: 0.82rem; color: var(--muted); }
+    .rating-bars { flex: 1; display: flex; flex-direction: column; gap: 0.4rem; }
+    .rating-bar-row { display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; color: var(--muted); }
+    .rating-bar-track { flex: 1; height: 6px; background: var(--border); border-radius: 999px; overflow: hidden; }
+    .rating-bar-fill { height: 100%; background: var(--teal); border-radius: 999px; }
+
+    .review-item { border-top: 1px solid var(--border); padding-top: 1.2rem; margin-top: 1.2rem; }
+    .review-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem; }
+    .reviewer-name { font-weight: 700; font-size: 0.9rem; }
+    .reviewer-date { font-size: 0.78rem; color: var(--muted); }
+    .review-stars { font-size: 0.82rem; margin-bottom: 0.5rem; }
+    .review-text { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+
+    /* Sticky enroll card */
+    .enroll-sidebar { flex: 0 0 300px; position: sticky; top: 88px; }
+    .enroll-card { background: white; border: 1px solid var(--border); border-radius: var(--radius); padding: 1.8rem; box-shadow: var(--shadow-lg); }
+    .enroll-price { font-family: 'DM Serif Display', serif; font-size: 2rem; color: var(--navy); margin-bottom: 0.2rem; }
+    .enroll-price span { font-size: 0.9rem; font-family: 'DM Sans', sans-serif; color: var(--muted); font-weight: 400; }
+    .enroll-rating { display: flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; color: var(--muted); margin-bottom: 1.2rem; }
+    .enroll-details { display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1.5rem; }
+    .enroll-row { display: flex; justify-content: space-between; font-size: 0.88rem; }
+    .enroll-row span:first-child { color: var(--muted); }
+    .enroll-row span:last-child { font-weight: 600; }
+    .btn-enroll {
+      display: block; width: 100%; background: var(--teal); color: white;
+      border: none; border-radius: 10px; padding: 1rem; font-size: 1rem;
+      font-weight: 700; font-family: 'DM Sans', sans-serif; cursor: pointer;
+      transition: background 0.2s, transform 0.15s; margin-bottom: 0.8rem;
+    }
+    .btn-enroll:hover { background: #0F766E; transform: translateY(-1px); }
+    .btn-trial {
+      display: block; width: 100%; background: transparent; color: var(--navy);
+      border: 1.5px solid var(--navy); border-radius: 10px; padding: 0.9rem; font-size: 0.95rem;
+      font-weight: 600; font-family: 'DM Sans', sans-serif; cursor: pointer;
+      transition: all 0.2s; margin-bottom: 1rem;
+    }
+    .btn-trial:hover { background: var(--navy); color: white; }
+    .enroll-note { font-size: 0.78rem; color: var(--muted); text-align: center; line-height: 1.5; }
+
+    /* Modal */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,0.5); z-index: 1000;
+      align-items: center; justify-content: center;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: white; border-radius: var(--radius); padding: 2rem;
+      width: 90%; max-width: 460px; position: relative;
+    }
+    .modal h3 { font-size: 1.2rem; font-weight: 700; color: var(--navy); margin-bottom: 1.2rem; }
+    .modal-close { position: absolute; top: 1rem; right: 1rem; background: none; border: none; font-size: 1.3rem; cursor: pointer; color: var(--muted); }
+    .form-group { margin-bottom: 1rem; }
+    .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.4rem; color: var(--navy); }
+    .form-group input, .form-group select {
+      width: 100%; border: 1.5px solid var(--border); border-radius: 8px;
+      padding: 0.7rem 0.9rem; font-size: 0.9rem; font-family: 'DM Sans', sans-serif;
+      outline: none; transition: border-color 0.2s;
+    }
+    .form-group input:focus, .form-group select:focus { border-color: var(--teal); }
+    .btn-submit {
+      width: 100%; background: var(--teal); color: white; border: none;
+      border-radius: 10px; padding: 0.9rem; font-size: 0.95rem; font-weight: 700;
+      font-family: 'DM Sans', sans-serif; cursor: pointer; margin-top: 0.5rem;
+      transition: background 0.2s;
+    }
+    .btn-submit:hover { background: #0F766E; }
+    .success-msg { text-align: center; padding: 1rem 0; }
+    .success-msg .tick { font-size: 3rem; margin-bottom: 0.8rem; }
+    .success-msg h4 { color: var(--navy); font-size: 1.1rem; margin-bottom: 0.5rem; }
+    .success-msg p { color: var(--muted); font-size: 0.88rem; }
+
+    @media (max-width: 900px) {
+      .detail-layout { flex-direction: column; padding: 1.5rem; }
+      .enroll-sidebar { position: static; flex: none; width: 100%; }
+      .what-learn { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <a href="../index.html" class="nav-logo">Edu<span>Connect</span></a>
+    <div class="nav-links">
+      <a href="classes.html">Browse Classes</a>
+      <a href="#">For Schools</a>
+      <a href="#">Login</a>
+      <a href="#" class="btn-nav">Sign Up Free</a>
+    </div>
+    <button class="nav-burger" onclick="toggleMenu()">☰</button>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="classes.html">Browse Classes</a>
+    <a href="#">Login</a>
+    <a href="#" class="btn-nav">Sign Up Free</a>
+  </div>
+
+  <div class="detail-hero">
+    <div style="max-width:1200px;margin:0 auto">
+      <div class="breadcrumb"><a href="../index.html">Home</a> › <a href="classes.html">Classes</a> › A/L Mathematics</div>
+      <div style="display:inline-block;background:var(--teal);padding:0.3rem 0.8rem;border-radius:999px;font-size:0.78rem;font-weight:600;margin-bottom:0.8rem;">Academic Tuition</div>
+      <h1>A/L Mathematics (2024/2025)</h1>
+      <div class="detail-hero-meta">
+        <span>⭐ 4.9 (82 reviews)</span>
+        <span>📍 Colombo 3</span>
+        <span>👶 Grade 12–13</span>
+        <span>👨‍🎓 247 students enrolled</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="detail-layout">
+    <div class="detail-main">
+
+      <!-- About -->
+      <div class="detail-card">
+        <h3>About This Class</h3>
+        <p class="about-text">This comprehensive A/L Mathematics class is designed to give students a strong foundation in all topics covered by the Sri Lankan Advanced Level syllabus. Classes are small (max 15 students) to ensure personal attention. Past paper practice is included every month, and students receive detailed feedback on their progress.</p>
+        <br/>
+        <p class="about-text">Over 90% of students who complete this course achieve a B or above in their A/L exam. The class has been running for 8 years with consistently high results.</p>
+      </div>
+
+      <!-- What You'll Learn -->
+      <div class="detail-card">
+        <h3>What Your Child Will Learn</h3>
+        <div class="what-learn">
+          <div class="learn-item">Pure Mathematics (Algebra, Calculus)</div>
+          <div class="learn-item">Statistics & Probability</div>
+          <div class="learn-item">Mechanics & Applied Maths</div>
+          <div class="learn-item">Past paper techniques</div>
+          <div class="learn-item">Exam time management</div>
+          <div class="learn-item">Monthly mock tests</div>
+        </div>
+      </div>
+
+      <!-- Teacher -->
+      <div class="detail-card">
+        <h3>Your Teacher</h3>
+        <div class="teacher-row">
+          <div class="teacher-avatar">👨‍🏫</div>
+          <div class="teacher-info">
+            <h4>Mr. Kamal Karunaratne</h4>
+            <p>BSc Mathematics, University of Colombo · 14 years teaching experience</p>
+            <span class="teacher-badge">✓ Verified Teacher</span>
+          </div>
+        </div>
+        <p class="about-text" style="margin-top:1rem">Mr. Karunaratne is a graduate of the University of Colombo with a first-class honours degree in Mathematics. He has been teaching A/L Maths for 14 years and has produced numerous island rankers. He is known for making complex topics easy to understand.</p>
+      </div>
+
+      <!-- Schedule -->
+      <div class="detail-card">
+        <h3>Class Schedule</h3>
+        <div class="schedule-grid">
+          <div class="schedule-slot available"><div class="day">Saturday</div><div class="time">8:00 – 10:00 AM</div></div>
+          <div class="schedule-slot available"><div class="day">Sunday</div><div class="time">9:00 – 11:00 AM</div></div>
+          <div class="schedule-slot"><div class="day">Tuesday</div><div class="time">4:00 – 6:00 PM</div></div>
+          <div class="schedule-slot"><div class="day">Thursday</div><div class="time">4:00 – 6:00 PM</div></div>
+        </div>
+        <p style="font-size:0.8rem;color:var(--muted);margin-top:0.8rem">🟢 Highlighted slots have available seats. Others are full.</p>
+      </div>
+
+      <!-- Reviews -->
+      <div class="detail-card">
+        <h3>Parent Reviews</h3>
+        <div class="review-summary">
+          <div>
+            <div class="rating-big">4.9</div>
+            <div class="rating-stars">⭐⭐⭐⭐⭐</div>
+            <div class="rating-count">82 reviews</div>
+          </div>
+          <div class="rating-bars">
+            <div class="rating-bar-row">5 ⭐ <div class="rating-bar-track"><div class="rating-bar-fill" style="width:85%"></div></div> 85%</div>
+            <div class="rating-bar-row">4 ⭐ <div class="rating-bar-track"><div class="rating-bar-fill" style="width:12%"></div></div> 12%</div>
+            <div class="rating-bar-row">3 ⭐ <div class="rating-bar-track"><div class="rating-bar-fill" style="width:3%"></div></div> 3%</div>
+            <div class="rating-bar-row">2 ⭐ <div class="rating-bar-track"><div class="rating-bar-fill" style="width:0%"></div></div> 0%</div>
+            <div class="rating-bar-row">1 ⭐ <div class="rating-bar-track"><div class="rating-bar-fill" style="width:0%"></div></div> 0%</div>
+          </div>
+        </div>
+
+        <div class="review-item">
+          <div class="review-header"><span class="reviewer-name">Dilani Senanayake</span><span class="reviewer-date">Jan 2025</span></div>
+          <div class="review-stars">⭐⭐⭐⭐⭐</div>
+          <p class="review-text">My son joined in Year 12 and got an A at A/Levels. Sir explains everything so clearly and the past paper practice every month made a huge difference. Highly recommend!</p>
+        </div>
+        <div class="review-item">
+          <div class="review-header"><span class="reviewer-name">Ruwan Pathirana</span><span class="reviewer-date">Dec 2024</span></div>
+          <div class="review-stars">⭐⭐⭐⭐⭐</div>
+          <p class="review-text">Very professional. Classes start and end on time. Sir is patient and always available on WhatsApp for questions between classes. Worth every rupee.</p>
+        </div>
+        <div class="review-item">
+          <div class="review-header"><span class="reviewer-name">Nirmala Jayasuriya</span><span class="reviewer-date">Nov 2024</span></div>
+          <div class="review-stars">⭐⭐⭐⭐⭐</div>
+          <p class="review-text">Found this class through EduConnect — so glad I did. My daughter went from a D to a B in one term. The small class size is what makes the difference.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Enroll Sidebar -->
+    <div class="enroll-sidebar">
+      <div class="enroll-card">
+        <div class="enroll-price">LKR 3,500 <span>/ month</span></div>
+        <div class="enroll-rating">⭐ 4.9 · 82 reviews · 247 enrolled</div>
+        <div class="enroll-details">
+          <div class="enroll-row"><span>📍 Location</span><span>Colombo 3</span></div>
+          <div class="enroll-row"><span>👥 Class size</span><span>Max 15 students</span></div>
+          <div class="enroll-row"><span>📅 Frequency</span><span>2x per week</span></div>
+          <div class="enroll-row"><span>⏱ Duration</span><span>2 hours/session</span></div>
+          <div class="enroll-row"><span>🎓 Level</span><span>Grade 12–13</span></div>
+          <div class="enroll-row"><span>📋 Materials</span><span>Included</span></div>
+        </div>
+        <button class="btn-enroll" onclick="openModal('enroll')">Enroll Now</button>
+        <button class="btn-trial" onclick="openModal('trial')">Book a Free Trial</button>
+        <p class="enroll-note">✓ No hidden fees &nbsp;·&nbsp; ✓ Cancel anytime<br/>✓ Secure enrollment through EduConnect</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Enrollment Modal -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div id="modalContent">
+        <h3 id="modalTitle">Enroll in A/L Mathematics</h3>
+        <div class="form-group">
+          <label>Parent / Guardian Name</label>
+          <input type="text" placeholder="e.g. Dilani Perera"/>
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="e.g. 077 123 4567"/>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="e.g. dilani@email.com"/>
+        </div>
+        <div class="form-group">
+          <label>Child's Name</label>
+          <input type="text" placeholder="e.g. Ashan Perera"/>
+        </div>
+        <div class="form-group">
+          <label>Preferred Schedule</label>
+          <select>
+            <option>Saturday 8:00 – 10:00 AM</option>
+            <option>Sunday 9:00 – 11:00 AM</option>
+          </select>
+        </div>
+        <button class="btn-submit" onclick="submitEnrollment()">Confirm Enrollment</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
+    function openModal(type) {
+      document.getElementById('modalTitle').textContent = type === 'trial' ? 'Book a Free Trial' : 'Enroll in A/L Mathematics';
+      document.getElementById('modalOverlay').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+      document.getElementById('modalOverlay').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    function closeModalOutside(e) { if (e.target === document.getElementById('modalOverlay')) closeModal(); }
+    function submitEnrollment() {
+      document.getElementById('modalContent').innerHTML = `
+        <div class="success-msg">
+          <div class="tick">🎉</div>
+          <h4>Enrollment Confirmed!</h4>
+          <p>Mr. Karunaratne will contact you within 24 hours to confirm your child's spot and share payment details.</p>
+          <button class="btn-submit" style="margin-top:1.2rem" onclick="closeModal()">Done</button>
+        </div>`;
+    }
+  </script>
+</body>
+</html>

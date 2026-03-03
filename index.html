@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EduConnect Sri Lanka — Find Classes for Your Child</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* ── MARQUEE ── */
+    .marquee-wrap { overflow: hidden; background: var(--teal); padding: 0.65rem 0; }
+    .marquee-track { display: flex; gap: 3rem; width: max-content; animation: marquee 28s linear infinite; }
+    .marquee-track:hover { animation-play-state: paused; }
+    .marquee-item { color: white; font-size: 0.83rem; font-weight: 600; white-space: nowrap; display: flex; align-items: center; gap: 0.5rem; }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--navy); min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; overflow: hidden;
+    }
+    .hero-left { padding: 5rem 5rem 5rem 6rem; display: flex; flex-direction: column; justify-content: center; position: relative; z-index: 2; }
+    .hero-right { background: linear-gradient(135deg, #0D4F4A 0%, #0F2044 100%); position: relative; overflow: hidden; }
+    .hero-right-grid { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; padding: 4rem 3rem; align-content: center; }
+    .hero-stat-block { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; padding: 1.5rem; animation: fadeUp 0.6s ease both; transition: transform 0.3s; }
+    .hero-stat-block:hover { transform: translateY(-4px); background: rgba(13,148,136,0.2); }
+    .hero-stat-block:nth-child(1){animation-delay:0.1s} .hero-stat-block:nth-child(2){animation-delay:0.2s} .hero-stat-block:nth-child(3){animation-delay:0.3s} .hero-stat-block:nth-child(4){animation-delay:0.4s}
+    .hero-stat-block .big-num { font-family:'DM Serif Display',serif; font-size:2.8rem; color:white; line-height:1; }
+    .hero-stat-block .big-label { font-size:0.75rem; color:rgba(255,255,255,0.55); margin-top:0.3rem; text-transform:uppercase; letter-spacing:0.06em; }
+    .hero-stat-block .big-icon { font-size:1.6rem; margin-bottom:0.6rem; }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+    .hero-badge { display:inline-flex; align-items:center; gap:0.5rem; background:rgba(13,148,136,0.2); border:1px solid rgba(13,148,136,0.35); color:#5EEAD4; font-size:0.78rem; font-weight:600; padding:0.4rem 1rem; border-radius:999px; margin-bottom:1.5rem; width:fit-content; letter-spacing:0.04em; }
+    .badge-dot { width:6px; height:6px; background:#5EEAD4; border-radius:50%; animation:pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.4)} }
+
+    .live-ticker { display:flex; align-items:center; gap:0.8rem; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); border-radius:10px; padding:0.65rem 1rem; margin-bottom:1.8rem; width:fit-content; }
+    .ticker-dot { width:8px; height:8px; background:#22C55E; border-radius:50%; animation:pulse 1.5s infinite; flex-shrink:0; }
+    .ticker-text { font-size:0.8rem; color:rgba(255,255,255,0.7); }
+    .ticker-text strong { color:white; }
+
+    .hero-left h1 { font-family:'DM Serif Display',serif; font-size:clamp(2.6rem,4vw,4rem); line-height:1.1; color:white; margin-bottom:1.2rem; }
+    .hero-left h1 em { color:#5EEAD4; font-style:italic; display:block; }
+    .hero-left > p { color:rgba(255,255,255,0.6); font-size:1rem; line-height:1.75; margin-bottom:2rem; max-width:440px; }
+
+    .search-box { display:flex; align-items:center; background:white; border-radius:14px; box-shadow:0 20px 60px rgba(0,0,0,0.35); overflow:hidden; margin-bottom:1.3rem; }
+    .search-field { display:flex; align-items:center; gap:0.5rem; padding:0 1.1rem; flex:1; }
+    .search-icon { font-size:0.95rem; }
+    .search-field input, .search-field select { border:none; outline:none; font-size:0.92rem; font-family:'DM Sans',sans-serif; color:var(--text); background:transparent; padding:1.1rem 0; width:100%; }
+    .search-divider { width:1px; height:36px; background:var(--border); flex-shrink:0; }
+    .btn-search { background:var(--teal); color:white; border:none; padding:0 2rem; height:62px; font-size:0.93rem; font-weight:700; font-family:'DM Sans',sans-serif; cursor:pointer; transition:background 0.2s; white-space:nowrap; }
+    .btn-search:hover { background:#0F766E; }
+
+    .hero-tags { display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; }
+    .hero-tags span { color:rgba(255,255,255,0.4); font-size:0.8rem; }
+    .hero-tags a { background:rgba(255,255,255,0.09); border:1px solid rgba(255,255,255,0.15); color:rgba(255,255,255,0.8); padding:0.3rem 0.85rem; border-radius:999px; font-size:0.79rem; font-weight:500; transition:all 0.2s; }
+    .hero-tags a:hover { background:var(--teal); border-color:var(--teal); color:white; }
+
+    /* ── TRUST BAR ── */
+    .trust-bar { background:white; padding:1.5rem 2.5rem; border-bottom:1px solid var(--border); }
+    .trust-bar-inner { max-width:1100px; margin:0 auto; display:flex; align-items:center; gap:2rem; flex-wrap:wrap; }
+    .trust-label { font-size:0.75rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--muted); font-weight:700; white-space:nowrap; }
+    .trust-logos { display:flex; gap:1rem; flex-wrap:wrap; }
+    .trust-logo { font-size:0.82rem; font-weight:700; color:#94A3B8; padding:0.35rem 0.9rem; border:1.5px solid #E2E8F0; border-radius:7px; transition:all 0.2s; }
+    .trust-logo:hover { color:var(--teal); border-color:var(--teal); }
+
+    /* ── STATS ── */
+    .stats-section { background:var(--navy); padding:5rem 2.5rem; }
+    .stats-inner { max-width:1100px; margin:0 auto; }
+    .stats-top { text-align:center; margin-bottom:3rem; }
+    .stats-top h2 { font-family:'DM Serif Display',serif; font-size:2.3rem; color:white; margin-bottom:0.5rem; }
+    .stats-top p { color:rgba(255,255,255,0.5); }
+    .stats-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:1.2rem; }
+    .stat-box { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:18px; padding:2rem 1.5rem; text-align:center; position:relative; overflow:hidden; transition:transform 0.3s,background 0.3s; cursor:default; }
+    .stat-box:hover { transform:translateY(-5px); background:rgba(13,148,136,0.18); }
+    .stat-box::before { content:''; position:absolute; inset:0; background:radial-gradient(circle at 50% 0%,rgba(13,148,136,0.12),transparent 70%); }
+    .stat-box-icon { font-size:2rem; margin-bottom:0.7rem; }
+    .stat-box-num { font-family:'DM Serif Display',serif; font-size:2.8rem; color:white; line-height:1; margin-bottom:0.4rem; }
+    .stat-box-num span { color:var(--teal); }
+    .stat-box-label { font-size:0.8rem; color:rgba(255,255,255,0.5); text-transform:uppercase; letter-spacing:0.07em; }
+    .stat-box-sub { font-size:0.75rem; color:rgba(255,255,255,0.3); margin-top:0.4rem; }
+
+    /* ── SECTION LABEL ── */
+    .section-label { display:inline-flex; align-items:center; gap:0.4rem; background:var(--teal-light); color:var(--teal); font-size:0.73rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; padding:0.35rem 0.9rem; border-radius:999px; margin-bottom:0.8rem; }
+
+    /* ── CATEGORIES ── */
+    .categories-section { padding:5rem 2.5rem; max-width:1100px; margin:0 auto; }
+    .section-header { display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:0.6rem; flex-wrap:wrap; gap:0.8rem; }
+    .section-header h2 { font-family:'DM Serif Display',serif; font-size:2rem; color:var(--navy); }
+    .see-all { color:var(--teal); font-weight:600; font-size:0.85rem; }
+    .see-all:hover { text-decoration:underline; }
+    .section-sub { color:var(--muted); font-size:0.92rem; margin-bottom:2rem; }
+    .categories-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(155px,1fr)); gap:1rem; }
+    .category-card { display:flex; flex-direction:column; align-items:center; gap:0.6rem; padding:2rem 1rem; border-radius:18px; text-align:center; cursor:pointer; transition:all 0.25s; border:1.5px solid transparent; text-decoration:none; }
+    .category-card:hover { transform:translateY(-6px); box-shadow:var(--shadow-lg); }
+    .cat-icon { font-size:2.2rem; } .cat-name { font-weight:700; font-size:0.86rem; } .cat-count { font-size:0.73rem; opacity:0.7; }
+    .cat-teal{background:#F0FDFA;color:#0F766E;border-color:#CCFBF1} .cat-teal:hover{background:#CCFBF1;border-color:var(--teal)}
+    .cat-gold{background:#FFFBEB;color:#B45309;border-color:#FDE68A} .cat-gold:hover{background:#FEF3C7;border-color:var(--gold)}
+    .cat-navy{background:#EFF6FF;color:#1D4ED8;border-color:#BFDBFE} .cat-navy:hover{background:#DBEAFE;border-color:#3B82F6}
+    .cat-rose{background:#FFF1F2;color:#BE123C;border-color:#FECDD3} .cat-rose:hover{background:#FFE4E6;border-color:var(--rose)}
+    .cat-purple{background:#F5F3FF;color:#6D28D9;border-color:#DDD6FE} .cat-purple:hover{background:#EDE9FE;border-color:var(--purple)}
+    .cat-green{background:#F0FDF4;color:#047857;border-color:#BBF7D0} .cat-green:hover{background:#DCFCE7;border-color:var(--green)}
+
+    /* ── HOW IT WORKS ── */
+    .how-section { background:var(--navy); padding:5rem 2.5rem; }
+    .how-inner { max-width:1100px; margin:0 auto; }
+    .steps-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; margin-top:2.5rem; }
+    .step { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:18px; padding:2.2rem 1.8rem; position:relative; overflow:hidden; transition:transform 0.3s; }
+    .step:hover { transform:translateY(-5px); background:rgba(13,148,136,0.15); }
+    .step-bg-num { position:absolute; top:1rem; right:1.2rem; font-family:'DM Serif Display',serif; font-size:5rem; color:rgba(255,255,255,0.04); line-height:1; }
+    .step-icon-wrap { width:50px; height:50px; border-radius:14px; background:rgba(13,148,136,0.25); border:1px solid rgba(13,148,136,0.4); display:flex; align-items:center; justify-content:center; font-size:1.3rem; margin-bottom:1.1rem; }
+    .step h3 { color:white; font-size:1rem; font-weight:700; margin-bottom:0.6rem; }
+    .step p { color:rgba(255,255,255,0.55); font-size:0.86rem; line-height:1.7; }
+
+    /* ── FEATURED CLASSES ── */
+    .featured-section { padding:5rem 2.5rem; max-width:1100px; margin:0 auto; }
+    .classes-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:1.2rem; }
+    .class-card { background:white; border-radius:16px; border:1px solid var(--border); overflow:hidden; transition:transform 0.25s,box-shadow 0.25s; cursor:pointer; }
+    .class-card:hover { transform:translateY(-5px); box-shadow:0 12px 40px rgba(15,32,68,0.15); }
+    .class-card-top { padding:1.1rem; font-size:0.78rem; font-weight:600; color:white; display:flex; justify-content:space-between; }
+    .class-card-body { padding:1.2rem; }
+    .class-card-title { font-size:0.97rem; font-weight:700; margin-bottom:0.3rem; color:var(--navy); }
+    .class-card-teacher { font-size:0.83rem; color:var(--muted); margin-bottom:0.6rem; }
+    .class-card-meta { font-size:0.78rem; color:var(--muted); margin-bottom:1rem; }
+    .class-card-footer { display:flex; justify-content:space-between; align-items:center; }
+    .class-price { font-weight:700; color:var(--teal); font-size:0.92rem; }
+    .class-enroll { background:var(--navy); color:white; border:none; padding:0.4rem 0.9rem; border-radius:7px; font-size:0.8rem; font-weight:600; font-family:'DM Sans',sans-serif; cursor:pointer; transition:background 0.2s; }
+    .class-enroll:hover { background:var(--teal); }
+
+    /* ── SCHOOL CTA ── */
+    .school-cta-wrap { padding:0 2.5rem 5rem; max-width:1100px; margin:0 auto; }
+    .school-cta { border-radius:24px; background:linear-gradient(135deg,#0D9488 0%,#0F2044 100%); padding:4rem; display:flex; align-items:center; gap:4rem; position:relative; overflow:hidden; }
+    .cta-deco { position:absolute; border-radius:50%; background:rgba(255,255,255,0.05); }
+    .cta-deco1 { width:300px; height:300px; top:-100px; right:220px; }
+    .cta-deco2 { width:180px; height:180px; bottom:-60px; right:60px; }
+    .school-cta-content { flex:1; position:relative; z-index:1; }
+    .school-cta h2 { font-family:'DM Serif Display',serif; font-size:1.9rem; color:white; margin-bottom:0.8rem; }
+    .school-cta p { color:rgba(255,255,255,0.7); font-size:0.92rem; line-height:1.7; margin-bottom:1.8rem; }
+    .cta-btns { display:flex; gap:1rem; flex-wrap:wrap; }
+    .btn-cta-white { display:inline-block; background:white; color:var(--teal); font-weight:700; font-size:0.88rem; padding:0.8rem 1.6rem; border-radius:10px; transition:all 0.2s; }
+    .btn-cta-white:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(0,0,0,0.25); }
+    .btn-cta-outline { display:inline-block; background:transparent; color:white; font-weight:600; font-size:0.88rem; padding:0.8rem 1.6rem; border-radius:10px; border:1.5px solid rgba(255,255,255,0.35); transition:all 0.2s; }
+    .btn-cta-outline:hover { background:rgba(255,255,255,0.1); border-color:white; }
+    .cta-perks { position:relative; z-index:1; display:flex; flex-direction:column; gap:0.75rem; }
+    .cta-perk { display:flex; align-items:center; gap:0.8rem; color:rgba(255,255,255,0.85); font-size:0.86rem; }
+    .cta-perk-icon { width:26px; height:26px; background:rgba(255,255,255,0.15); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:0.75rem; flex-shrink:0; }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials-section { padding:5rem 2.5rem; background:var(--bg); }
+    .testimonials-inner { max-width:1100px; margin:0 auto; }
+    .testimonials-inner .section-header h2 { font-family:'DM Serif Display',serif; font-size:2rem; color:var(--navy); }
+
+    .results-banner { background:linear-gradient(135deg,#F0FDFA,#ECFDF5); border:1.5px solid #A7F3D0; border-radius:18px; padding:2.2rem 2.5rem; display:flex; align-items:center; gap:2.5rem; margin:1.5rem 0 2rem; flex-wrap:wrap; }
+    .results-banner-icon { font-size:2.5rem; flex-shrink:0; }
+    .results-banner h3 { font-family:'DM Serif Display',serif; font-size:1.4rem; color:var(--navy); margin-bottom:0.3rem; }
+    .results-banner p { color:var(--muted); font-size:0.86rem; }
+    .results-stats { display:flex; gap:2rem; margin-left:auto; flex-shrink:0; flex-wrap:wrap; }
+    .result-stat { text-align:center; }
+    .result-stat .num { font-family:'DM Serif Display',serif; font-size:1.9rem; color:var(--teal); line-height:1; }
+    .result-stat .lbl { font-size:0.72rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em; margin-top:0.2rem; }
+
+    .t-grid1 { display:grid; grid-template-columns:repeat(3,1fr); gap:1.2rem; }
+    .t-grid2 { display:grid; grid-template-columns:repeat(2,1fr); gap:1.2rem; margin-top:1.2rem; }
+
+    .testimonial { background:white; border:1px solid var(--border); border-radius:18px; padding:1.8rem; transition:transform 0.25s,box-shadow 0.25s; display:flex; flex-direction:column; gap:0.9rem; }
+    .testimonial:hover { transform:translateY(-4px); box-shadow:0 12px 40px rgba(15,32,68,0.1); }
+    .testimonial.featured { background:var(--navy); border-color:var(--navy); }
+    .t-quote { font-size:2.2rem; color:var(--teal); font-family:'DM Serif Display',serif; line-height:1; }
+    .testimonial.featured .t-quote { color:rgba(255,255,255,0.2); }
+    .t-stars { font-size:0.82rem; }
+    .testimonial p { font-size:0.88rem; line-height:1.7; color:var(--muted); font-style:italic; flex:1; }
+    .testimonial.featured p { color:rgba(255,255,255,0.7); }
+    .t-author { display:flex; align-items:center; gap:0.75rem; }
+    .t-avatar { width:38px; height:38px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1rem; flex-shrink:0; }
+    .t-name { font-weight:700; font-size:0.85rem; color:var(--navy); }
+    .testimonial.featured .t-name { color:white; }
+    .t-loc { font-size:0.75rem; color:var(--muted); }
+    .testimonial.featured .t-loc { color:rgba(255,255,255,0.45); }
+    .t-class { font-size:0.73rem; color:var(--teal); font-weight:600; }
+    .testimonial.featured .t-class { color:#5EEAD4; }
+
+    /* ── FOOTER ── */
+    .footer { background:var(--navy); }
+    .footer-top { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:3rem; padding:4rem 2.5rem 3rem; max-width:1100px; margin:0 auto; }
+    .footer-logo { font-family:'DM Serif Display',serif; font-size:1.4rem; color:white; margin-bottom:0.7rem; }
+    .footer-logo span { color:var(--teal); }
+    .footer-brand p { font-size:0.83rem; color:rgba(255,255,255,0.45); line-height:1.7; margin-bottom:1.1rem; max-width:250px; }
+    .footer-social { display:flex; gap:0.5rem; }
+    .social-btn { width:32px; height:32px; border-radius:7px; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.1); display:flex; align-items:center; justify-content:center; font-size:0.8rem; cursor:pointer; transition:all 0.2s; }
+    .social-btn:hover { background:var(--teal); border-color:var(--teal); }
+    .footer-col h4 { color:white; font-size:0.83rem; font-weight:700; margin-bottom:0.9rem; }
+    .footer-col a { display:block; font-size:0.8rem; color:rgba(255,255,255,0.45); margin-bottom:0.55rem; transition:color 0.2s; }
+    .footer-col a:hover { color:var(--teal); }
+    .footer-bottom { border-top:1px solid rgba(255,255,255,0.08); padding:1.3rem 2.5rem; display:flex; justify-content:space-between; max-width:1100px; margin:0 auto; font-size:0.78rem; color:rgba(255,255,255,0.3); flex-wrap:wrap; gap:0.5rem; }
+
+    /* ── NAV ── */
+    .nav { position:sticky; top:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:0 2.5rem; height:68px; background:rgba(15,32,68,0.95); backdrop-filter:blur(12px); border-bottom:1px solid rgba(255,255,255,0.08); }
+    .nav-logo { font-family:'DM Serif Display',serif; font-size:2rem; color:white; }
+    .nav-logo span { color:var(--teal); }
+    .nav-links { display:flex; align-items:center; gap:2rem; font-size:0.88rem; font-weight:500; }
+    .nav-links a { color:rgba(255,255,255,0.65); transition:color 0.2s; }
+    .nav-links a:hover { color:white; }
+    .btn-nav { background:var(--teal)!important; color:white!important; padding:0.5rem 1.2rem; border-radius:8px; font-weight:600!important; transition:all 0.2s; }
+    .btn-nav:hover { background:#0F766E!important; transform:translateY(-1px); }
+    .nav-burger { display:none; background:none; border:none; font-size:1.4rem; cursor:pointer; color:white; }
+    .mobile-menu { display:none; flex-direction:column; background:var(--navy); border-bottom:1px solid rgba(255,255,255,0.1); }
+    .mobile-menu a { padding:0.85rem 2rem; font-size:0.93rem; font-weight:500; color:rgba(255,255,255,0.7); border-bottom:1px solid rgba(255,255,255,0.06); }
+    .mobile-menu.open { display:flex; }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:1000px){
+      .hero{grid-template-columns:1fr} .hero-right{display:none} .hero-left{padding:5rem 2rem 4rem}
+      .steps-grid{grid-template-columns:1fr} .t-grid1{grid-template-columns:1fr 1fr} .t-grid2{grid-template-columns:1fr}
+      .school-cta{flex-direction:column;gap:2rem;padding:2.5rem} .footer-top{grid-template-columns:1fr 1fr;gap:2rem}
+      .results-stats{margin-left:0}
+    }
+    @media(max-width:680px){
+      .nav-links{display:none} .nav-burger{display:block}
+      .t-grid1{grid-template-columns:1fr} .footer-top{grid-template-columns:1fr}
+      .search-box{flex-direction:column;border-radius:12px} .search-field{width:100%} .search-divider{width:90%;height:1px} .btn-search{width:100%;border-radius:0 0 12px 12px;height:54px}
+      .categories-section,.featured-section,.testimonials-section,.how-section,.stats-section{padding:3rem 1.2rem}
+      .school-cta-wrap{padding:0 1.2rem 3rem}
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <a href="index.html" class="nav-logo">Edu<span>Connect</span></a>
+    <div class="nav-links">
+      <a href="pages/classes.html">Browse Classes</a>
+      <a href="pages/dashboard.html">For Schools</a>
+      <a href="pages/auth.html">Login</a>
+      <a href="pages/auth.html" class="btn-nav">Sign Up Free</a>
+    </div>
+    <button class="nav-burger" onclick="toggleMenu()">☰</button>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="pages/classes.html">Browse Classes</a>
+    <a href="pages/dashboard.html">For Schools</a>
+    <a href="pages/auth.html">Login</a>
+    <a href="pages/auth.html">Sign Up Free</a>
+  </div>
+
+  <!-- SCROLLING TICKER -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <div class="marquee-item">🎓 A/L Mathematics — Colombo 3</div>
+      <div class="marquee-item">🎹 Piano Lessons — Nugegoda</div>
+      <div class="marquee-item">💻 Python Coding — Online</div>
+      <div class="marquee-item">🧪 O/L Science — Kandy</div>
+      <div class="marquee-item">⚽ Football Academy — Galle</div>
+      <div class="marquee-item">🌐 English Literature — Colombo 5</div>
+      <div class="marquee-item">🎨 Art & Craft — Nugegoda</div>
+      <div class="marquee-item">📐 O/L Maths — Kurunegala</div>
+      <div class="marquee-item">🎓 A/L Mathematics — Colombo 3</div>
+      <div class="marquee-item">🎹 Piano Lessons — Nugegoda</div>
+      <div class="marquee-item">💻 Python Coding — Online</div>
+      <div class="marquee-item">🧪 O/L Science — Kandy</div>
+      <div class="marquee-item">⚽ Football Academy — Galle</div>
+      <div class="marquee-item">🌐 English Literature — Colombo 5</div>
+      <div class="marquee-item">🎨 Art & Craft — Nugegoda</div>
+      <div class="marquee-item">📐 O/L Maths — Kurunegala</div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-badge"><div class="badge-dot"></div> 🇱🇰 Sri Lanka's #1 Class Discovery Platform</div>
+      <div class="live-ticker">
+        <div class="ticker-dot"></div>
+        <div class="ticker-text"><strong>18 parents</strong> enrolled their kids in a class today</div>
+      </div>
+      <h1>Find the Perfect<em>Class for Your Child</em></h1>
+      <p>Browse hundreds of tuition centres, workshops, and university programmes — filter by subject, location, age, and budget. Enroll in seconds.</p>
+      <div class="search-box">
+        <div class="search-field">
+          <span class="search-icon">🔍</span>
+          <input type="text" placeholder="Subject or class name..." id="searchInput"/>
+        </div>
+        <div class="search-divider"></div>
+        <div class="search-field">
+          <span class="search-icon">📍</span>
+          <select id="locationSelect">
+            <option value="">All Locations</option>
+            <option>Colombo</option><option>Kandy</option><option>Galle</option>
+            <option>Negombo</option><option>Jaffna</option><option>Kurunegala</option><option>Online</option>
+          </select>
+        </div>
+        <button class="btn-search" onclick="searchClasses()">Search Classes</button>
+      </div>
+      <div class="hero-tags">
+        <span>Popular:</span>
+        <a href="pages/classes.html">Mathematics</a>
+        <a href="pages/classes.html">Science</a>
+        <a href="pages/classes.html">English</a>
+        <a href="pages/classes.html">Piano</a>
+        <a href="pages/classes.html">IT / Coding</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-right-grid">
+        <div class="hero-stat-block"><div class="big-icon">🎓</div><div class="big-num">500<span style="color:var(--teal);font-size:1.8rem">+</span></div><div class="big-label">Classes Listed</div></div>
+        <div class="hero-stat-block"><div class="big-icon">⭐</div><div class="big-num">4.9</div><div class="big-label">Avg Rating</div></div>
+        <div class="hero-stat-block"><div class="big-icon">👨‍👩‍👧</div><div class="big-num">3.2<span style="color:var(--teal);font-size:1.8rem">K</span></div><div class="big-label">Happy Parents</div></div>
+        <div class="hero-stat-block"><div class="big-icon">🏫</div><div class="big-num">120<span style="color:var(--teal);font-size:1.8rem">+</span></div><div class="big-label">Partner Schools</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST BAR -->
+  <div class="trust-bar">
+    <div class="trust-bar-inner">
+      <div class="trust-label">Trusted by schools in</div>
+      <div class="trust-logos">
+        <div class="trust-logo">📍 Colombo</div><div class="trust-logo">📍 Kandy</div>
+        <div class="trust-logo">📍 Galle</div><div class="trust-logo">📍 Negombo</div>
+        <div class="trust-logo">📍 Jaffna</div><div class="trust-logo">📍 Kurunegala</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <section class="stats-section">
+    <div class="stats-inner">
+      <div class="stats-top">
+        <div class="section-label" style="background:rgba(13,148,136,0.2);color:#5EEAD4">📊 By the Numbers</div>
+        <h2>EduConnect in Numbers</h2>
+        <p>Growing every day — here's the impact we're making across Sri Lanka</p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-box"><div class="stat-box-icon">👨‍👩‍👧</div><div class="stat-box-num"><span class="count-up" data-target="3200">0</span><span>+</span></div><div class="stat-box-label">Parents & Students</div><div class="stat-box-sub">Actively using EduConnect</div></div>
+        <div class="stat-box"><div class="stat-box-icon">📚</div><div class="stat-box-num"><span class="count-up" data-target="500">0</span><span>+</span></div><div class="stat-box-label">Classes Listed</div><div class="stat-box-sub">Across 6 cities</div></div>
+        <div class="stat-box"><div class="stat-box-icon">🏫</div><div class="stat-box-num"><span class="count-up" data-target="120">0</span><span>+</span></div><div class="stat-box-label">Partner Schools</div><div class="stat-box-sub">Tuition centres & academies</div></div>
+        <div class="stat-box"><div class="stat-box-icon">✅</div><div class="stat-box-num"><span class="count-up" data-target="8900">0</span><span>+</span></div><div class="stat-box-label">Enrollments Made</div><div class="stat-box-sub">Via the platform</div></div>
+        <div class="stat-box"><div class="stat-box-icon">⭐</div><div class="stat-box-num">4.<span>9</span></div><div class="stat-box-label">Average Rating</div><div class="stat-box-sub">From 2,400+ reviews</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="categories-section">
+    <div class="section-label">🗂️ Categories</div>
+    <div class="section-header"><h2>Browse by Category</h2><a href="pages/classes.html" class="see-all">View all →</a></div>
+    <p class="section-sub">Whatever your child needs — we've got it covered across Sri Lanka</p>
+    <div class="categories-grid">
+      <a href="pages/classes.html" class="category-card cat-teal"><div class="cat-icon">📚</div><div class="cat-name">Academic Tuition</div><div class="cat-count">210 classes</div></a>
+      <a href="pages/classes.html" class="category-card cat-gold"><div class="cat-icon">🎨</div><div class="cat-name">Arts & Music</div><div class="cat-count">84 classes</div></a>
+      <a href="pages/classes.html" class="category-card cat-navy"><div class="cat-icon">⚽</div><div class="cat-name">Sports & Fitness</div><div class="cat-count">62 classes</div></a>
+      <a href="pages/classes.html" class="category-card cat-rose"><div class="cat-icon">🌐</div><div class="cat-name">Languages</div><div class="cat-count">47 classes</div></a>
+      <a href="pages/classes.html" class="category-card cat-purple"><div class="cat-icon">💻</div><div class="cat-name">Technology & IT</div><div class="cat-count">38 classes</div></a>
+      <a href="pages/classes.html" class="category-card cat-green"><div class="cat-icon">🏛️</div><div class="cat-name">University Prep</div><div class="cat-count">29 classes</div></a>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how-section">
+    <div class="how-inner">
+      <div class="section-label" style="background:rgba(13,148,136,0.2);color:#5EEAD4">✨ Simple Process</div>
+      <div class="section-header"><h2 style="color:white">How It Works</h2></div>
+      <p style="color:rgba(255,255,255,0.5);font-size:0.92rem">From search to enrolled — in under 2 minutes</p>
+      <div class="steps-grid">
+        <div class="step"><div class="step-bg-num">01</div><div class="step-icon-wrap">🔍</div><h3>Search & Filter</h3><p>Filter by subject, location, age group, price, and rating to find exactly what your child needs.</p></div>
+        <div class="step"><div class="step-bg-num">02</div><div class="step-icon-wrap">👀</div><h3>Compare & Review</h3><p>Read verified reviews from real parents, check teacher qualifications, view full schedules and class sizes before deciding.</p></div>
+        <div class="step"><div class="step-bg-num">03</div><div class="step-icon-wrap">✅</div><h3>Enroll Instantly</h3><p>Sign your child up directly — no phone calls, no paper forms, no waiting. Done in seconds.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED CLASSES -->
+  <section class="featured-section">
+    <div class="section-label">🔥 Top Picks</div>
+    <div class="section-header"><h2>Featured Classes</h2><a href="pages/classes.html" class="see-all">See all 500+ →</a></div>
+    <p class="section-sub">Hand-picked top-rated classes from across Sri Lanka</p>
+    <div class="classes-grid" id="featuredClasses"></div>
+  </section>
+
+  <!-- SCHOOL CTA -->
+  <div class="school-cta-wrap">
+    <div class="school-cta">
+      <div class="cta-deco cta-deco1"></div><div class="cta-deco cta-deco2"></div>
+      <div class="school-cta-content">
+        <div class="section-label" style="background:rgba(255,255,255,0.15);color:white;margin-bottom:1.2rem">🏫 For Schools & Tutors</div>
+        <h2>Reach Thousands of Parents Looking for Your Classes</h2>
+        <p>List your classes for free and get discovered by parents actively searching in your area. Your first 3 months are completely free.</p>
+        <div class="cta-btns">
+          <a href="pages/dashboard.html" class="btn-cta-white">List Your Classes Free</a>
+          <a href="#" class="btn-cta-outline">See How It Works</a>
+        </div>
+      </div>
+      <div class="cta-perks">
+        <div class="cta-perk"><div class="cta-perk-icon">✓</div> Free for 3 months</div>
+        <div class="cta-perk"><div class="cta-perk-icon">✓</div> Manage enrollments easily</div>
+        <div class="cta-perk"><div class="cta-perk-icon">✓</div> Get verified reviews</div>
+        <div class="cta-perk"><div class="cta-perk-icon">✓</div> Analytics dashboard</div>
+        <div class="cta-perk"><div class="cta-perk-icon">✓</div> Cancel anytime</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials-section">
+    <div class="testimonials-inner">
+      <div class="section-label">💬 Real Stories</div>
+      <div class="section-header"><h2>What Parents Are Saying</h2></div>
+      <p class="section-sub" style="margin-top:0.3rem">Over 2,400 verified reviews from real Sri Lankan families</p>
+
+      <div class="results-banner">
+        <div class="results-banner-icon">🏆</div>
+        <div><h3>90% of students improve their grades within one term</h3><p>Based on parent surveys of students enrolled through EduConnect</p></div>
+        <div class="results-stats">
+          <div class="result-stat"><div class="num">90%</div><div class="lbl">Grade Improvement</div></div>
+          <div class="result-stat"><div class="num">4.9★</div><div class="lbl">Avg Rating</div></div>
+          <div class="result-stat"><div class="num">2,400+</div><div class="lbl">Reviews</div></div>
+        </div>
+      </div>
+
+      <div class="t-grid1">
+        <div class="testimonial featured">
+          <div class="t-quote">"</div>
+          <div class="t-stars">⭐⭐⭐⭐⭐</div>
+          <p>Found a brilliant maths tutor for my daughter within 10 minutes. She went from a C to an A in one term. I tell every parent I know about this app!</p>
+          <div class="t-author"><div class="t-avatar" style="background:rgba(13,148,136,0.3)">👩</div><div><div class="t-name">Dilani Senanayake</div><div class="t-loc">📍 Colombo 5</div><div class="t-class">A/L Mathematics</div></div></div>
+        </div>
+        <div class="testimonial">
+          <div class="t-quote">"</div>
+          <div class="t-stars">⭐⭐⭐⭐⭐</div>
+          <p>I love seeing real reviews from other parents. My son joined a science class in Kandy and his confidence has completely transformed.</p>
+          <div class="t-author"><div class="t-avatar" style="background:#EFF6FF">👨</div><div><div class="t-name">Ruwan Pathirana</div><div class="t-loc">📍 Kandy</div><div class="t-class">O/L Science</div></div></div>
+        </div>
+        <div class="testimonial">
+          <div class="t-quote">"</div>
+          <div class="t-stars">⭐⭐⭐⭐⭐</div>
+          <p>Enrollment was so simple — no calls, no forms, just done! My daughter started piano lessons the very next weekend. Absolutely love this.</p>
+          <div class="t-author"><div class="t-avatar" style="background:#FFFBEB">👩</div><div><div class="t-name">Nirmala Jayasuriya</div><div class="t-loc">📍 Nugegoda</div><div class="t-class">Piano Lessons</div></div></div>
+        </div>
+      </div>
+
+      <div class="t-grid2">
+        <div class="testimonial">
+          <div class="t-stars">⭐⭐⭐⭐⭐</div>
+          <p>"My son was struggling with English Literature for A/Ls. Found an amazing class in Galle through EduConnect — the teacher is phenomenal and he's now predicted an A!"</p>
+          <div class="t-author"><div class="t-avatar" style="background:#F0FDF4">👩</div><div><div class="t-name">Priyanka Wickramasinghe</div><div class="t-loc">📍 Galle</div><div class="t-class">English Literature A/L</div></div></div>
+        </div>
+        <div class="testimonial">
+          <div class="t-stars">⭐⭐⭐⭐⭐</div>
+          <p>"As a working mum I don't have time to call 10 tuition centres. EduConnect lets me compare everything in one place. Found a coding class for my 13-year-old in 5 minutes!"</p>
+          <div class="t-author"><div class="t-avatar" style="background:#F5F3FF">👩</div><div><div class="t-name">Chamari Perera</div><div class="t-loc">📍 Colombo 3</div><div class="t-class">Python Programming</div></div></div>
+        </div>
+        <div class="testimonial">
+          <div class="t-stars">⭐⭐⭐⭐⭐</div>
+          <p>"We moved from Colombo to Kurunegala and was worried about finding good classes. EduConnect had great listings there too! Found a maths tutor within days of moving."</p>
+          <div class="t-author"><div class="t-avatar" style="background:#FFF1F2">👨</div><div><div class="t-name">Asanka Fernando</div><div class="t-loc">📍 Kurunegala</div><div class="t-class">O/L Mathematics</div></div></div>
+        </div>
+        <div class="testimonial">
+          <div class="t-stars">⭐⭐⭐⭐⭐</div>
+          <p>"Our tuition centre joined EduConnect 3 months ago and we've had 40+ new students enroll through the platform. Best decision we ever made for our business!"</p>
+          <div class="t-author"><div class="t-avatar" style="background:#F0FDFA">👨‍🏫</div><div><div class="t-name">Mr. Karunaratne</div><div class="t-loc">📍 Colombo 3</div><div class="t-class">Tuition Centre Owner</div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">Edu<span>Connect</span></div>
+        <p>Sri Lanka's marketplace for finding and enrolling in classes — for every child, every interest, every city.</p>
+        <div class="footer-social">
+          <div class="social-btn">📘</div><div class="social-btn">📸</div><div class="social-btn">🐦</div><div class="social-btn">💬</div>
+        </div>
+      </div>
+      <div class="footer-col"><h4>For Parents</h4><a href="pages/classes.html">Browse Classes</a><a href="#">How It Works</a><a href="#">Reviews</a><a href="#">Mobile App</a></div>
+      <div class="footer-col"><h4>For Schools</h4><a href="pages/dashboard.html">List Your Classes</a><a href="#">Pricing</a><a href="pages/dashboard.html">Dashboard</a><a href="#">Get Verified</a></div>
+      <div class="footer-col"><h4>Company</h4><a href="#">About Us</a><a href="#">Contact</a><a href="#">Privacy Policy</a><a href="#">Terms of Use</a></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 EduConnect Sri Lanka. All rights reserved.</span>
+      <span>Made with ❤️ in Sri Lanka 🇱🇰</span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    // Animated counters
+    function animateCounters() {
+      document.querySelectorAll('.count-up').forEach(el => {
+        const target = parseInt(el.dataset.target);
+        const step = target / (2000 / 16);
+        let cur = 0;
+        const t = setInterval(() => {
+          cur += step;
+          if (cur >= target) { cur = target; clearInterval(t); }
+          el.textContent = Math.floor(cur).toLocaleString();
+        }, 16);
+      });
+    }
+    const obs = new IntersectionObserver(entries => {
+      if (entries[0].isIntersecting) { animateCounters(); obs.disconnect(); }
+    }, { threshold: 0.3 });
+    const ss = document.querySelector('.stats-section');
+    if (ss) obs.observe(ss);
+
+    function searchClasses() {
+      const q = document.getElementById('searchInput')?.value || '';
+      const loc = document.getElementById('locationSelect')?.value || '';
+      const p = new URLSearchParams();
+      if (q) p.set('q', q); if (loc) p.set('location', loc);
+      window.location.href = `pages/classes.html?${p.toString()}`;
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+      const inp = document.getElementById('searchInput');
+      if (inp) inp.addEventListener('keydown', e => { if (e.key==='Enter') searchClasses(); });
+    });
+    function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
+  </script>
+</body>
+</html>

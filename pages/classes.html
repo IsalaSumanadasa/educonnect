@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Browse Classes — EduConnect Sri Lanka</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css"/>
+  <style>
+    .page-header {
+      background: var(--navy);
+      padding: 3rem 2.5rem 2.5rem;
+      color: white;
+    }
+    .page-header h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.2rem;
+      margin-bottom: 0.5rem;
+    }
+    .page-header p { color: rgba(255,255,255,0.7); }
+
+    .browse-layout {
+      display: flex;
+      gap: 2rem;
+      padding: 2.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Filters Sidebar */
+    .filters {
+      flex: 0 0 240px;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .filter-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+    }
+    .filter-card h4 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--navy);
+      margin-bottom: 0.8rem;
+    }
+    .filter-option {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 0;
+      cursor: pointer;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+    .filter-option input { cursor: pointer; accent-color: var(--teal); }
+
+    .filter-range { width: 100%; accent-color: var(--teal); }
+    .filter-range-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.4rem;
+    }
+
+    /* Results Area */
+    .results { flex: 1; }
+    .results-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.2rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .results-count { font-size: 0.9rem; color: var(--muted); }
+    .sort-select {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.45rem 0.8rem;
+      font-size: 0.88rem;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .active-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .filter-tag {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--teal-light);
+      color: var(--teal);
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .filter-tag button {
+      background: none;
+      border: none;
+      color: var(--teal);
+      cursor: pointer;
+      font-size: 0.85rem;
+      line-height: 1;
+    }
+
+    @media (max-width: 768px) {
+      .browse-layout { flex-direction: column; padding: 1.5rem; }
+      .filters { flex: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <a href="../index.html" class="nav-logo">Edu<span>Connect</span></a>
+    <div class="nav-links">
+      <a href="classes.html" style="color:var(--teal)">Browse Classes</a>
+      <a href="#">For Schools</a>
+      <a href="#">Login</a>
+      <a href="#" class="btn-nav">Sign Up Free</a>
+    </div>
+    <button class="nav-burger" onclick="toggleMenu()">☰</button>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="classes.html">Browse Classes</a>
+    <a href="#">For Schools</a>
+    <a href="#">Login</a>
+    <a href="#" class="btn-nav">Sign Up Free</a>
+  </div>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <h1>Browse Classes</h1>
+    <p>Showing <span id="totalCount">6</span> classes across Sri Lanka</p>
+  </div>
+
+  <div class="browse-layout">
+
+    <!-- FILTERS SIDEBAR -->
+    <aside class="filters">
+
+      <div class="filter-card">
+        <h4>Category</h4>
+        <label class="filter-option"><input type="checkbox" value="academic" onchange="applyFilters()"> Academic Tuition</label>
+        <label class="filter-option"><input type="checkbox" value="arts" onchange="applyFilters()"> Arts & Music</label>
+        <label class="filter-option"><input type="checkbox" value="sports" onchange="applyFilters()"> Sports & Fitness</label>
+        <label class="filter-option"><input type="checkbox" value="language" onchange="applyFilters()"> Languages</label>
+        <label class="filter-option"><input type="checkbox" value="tech" onchange="applyFilters()"> Technology & IT</label>
+        <label class="filter-option"><input type="checkbox" value="university" onchange="applyFilters()"> University Prep</label>
+      </div>
+
+      <div class="filter-card">
+        <h4>Location</h4>
+        <label class="filter-option"><input type="checkbox" value="Colombo" onchange="applyFilters()"> Colombo</label>
+        <label class="filter-option"><input type="checkbox" value="Kandy" onchange="applyFilters()"> Kandy</label>
+        <label class="filter-option"><input type="checkbox" value="Galle" onchange="applyFilters()"> Galle</label>
+        <label class="filter-option"><input type="checkbox" value="Online" onchange="applyFilters()"> Online</label>
+        <label class="filter-option"><input type="checkbox" value="Nugegoda" onchange="applyFilters()"> Nugegoda</label>
+      </div>
+
+      <div class="filter-card">
+        <h4>Max Price (LKR/month)</h4>
+        <input type="range" class="filter-range" min="500" max="10000" step="500" value="10000" id="priceRange" oninput="updatePrice(this.value)">
+        <div class="filter-range-label">
+          <span>LKR 500</span>
+          <span id="priceLabel">LKR 10,000</span>
+        </div>
+      </div>
+
+      <div class="filter-card">
+        <h4>Min Rating</h4>
+        <label class="filter-option"><input type="radio" name="rating" value="0" checked onchange="applyFilters()"> Any rating</label>
+        <label class="filter-option"><input type="radio" name="rating" value="4" onchange="applyFilters()"> ⭐ 4.0+</label>
+        <label class="filter-option"><input type="radio" name="rating" value="4.5" onchange="applyFilters()"> ⭐ 4.5+</label>
+        <label class="filter-option"><input type="radio" name="rating" value="4.8" onchange="applyFilters()"> ⭐ 4.8+</label>
+      </div>
+
+    </aside>
+
+    <!-- RESULTS -->
+    <div class="results">
+      <div class="results-top">
+        <div class="results-count" id="resultsCount">Showing 6 classes</div>
+        <select class="sort-select" onchange="applyFilters()">
+          <option value="rating">Sort: Top Rated</option>
+          <option value="price_low">Sort: Price (Low to High)</option>
+          <option value="price_high">Sort: Price (High to Low)</option>
+        </select>
+      </div>
+
+      <div class="active-filters" id="activeFilters"></div>
+
+      <div class="classes-grid" id="classesGrid">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-bottom" style="justify-content:center">
+      <span>© 2025 EduConnect Sri Lanka. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <script>
+    // Reuse the class data
+    const allClasses = [
+      { id:1, title:"A/L Mathematics", teacher:"Mr. K. Karunaratne", location:"Colombo 3", rating:4.9, reviews:82, price:3500, age:"Grade 12-13", category:"academic", color:"#0D9488" },
+      { id:2, title:"O/L Science", teacher:"Ms. R. Perera", location:"Nugegoda", rating:4.8, reviews:64, price:2800, age:"Grade 10-11", category:"academic", color:"#0F2044" },
+      { id:3, title:"Piano for Beginners", teacher:"Ms. N. Fernando", location:"Colombo 5", rating:5.0, reviews:38, price:4000, age:"Ages 6-15", category:"arts", color:"#F59E0B" },
+      { id:4, title:"Python Programming", teacher:"Mr. A. Jayasinghe", location:"Online", rating:4.8, reviews:51, price:2500, age:"Ages 13+", category:"tech", color:"#7C3AED" },
+      { id:5, title:"English Literature A/L", teacher:"Ms. P. Wijesinghe", location:"Kandy", rating:4.7, reviews:44, price:3000, age:"Grade 12-13", category:"language", color:"#F43F5E" },
+      { id:6, title:"Football Coaching", teacher:"Coach D. Bandara", location:"Galle", rating:4.9, reviews:29, price:2000, age:"Ages 8-16", category:"sports", color:"#059669" },
+    ];
+
+    function applyFilters() {
+      const checkedCats = [...document.querySelectorAll('input[type=checkbox][value]:checked')]
+        .filter(cb => ['academic','arts','sports','language','tech','university'].includes(cb.value))
+        .map(cb => cb.value);
+
+      const checkedLocs = [...document.querySelectorAll('input[type=checkbox]:checked')]
+        .filter(cb => ['Colombo','Kandy','Galle','Online','Nugegoda'].includes(cb.value))
+        .map(cb => cb.value);
+
+      const maxPrice = parseInt(document.getElementById('priceRange').value);
+      const minRating = parseFloat(document.querySelector('input[name="rating"]:checked').value);
+      const sortVal = document.querySelector('.sort-select').value;
+
+      let filtered = allClasses.filter(cls => {
+        const catMatch = checkedCats.length === 0 || checkedCats.includes(cls.category);
+        const locMatch = checkedLocs.length === 0 || checkedLocs.some(l => cls.location.includes(l));
+        const priceMatch = cls.price <= maxPrice;
+        const ratingMatch = cls.rating >= minRating;
+        return catMatch && locMatch && priceMatch && ratingMatch;
+      });
+
+      if (sortVal === 'rating') filtered.sort((a,b) => b.rating - a.rating);
+      if (sortVal === 'price_low') filtered.sort((a,b) => a.price - b.price);
+      if (sortVal === 'price_high') filtered.sort((a,b) => b.price - a.price);
+
+      renderClasses(filtered);
+      document.getElementById('resultsCount').textContent = `Showing ${filtered.length} classes`;
+    }
+
+    function updatePrice(val) {
+      document.getElementById('priceLabel').textContent = `LKR ${parseInt(val).toLocaleString()}`;
+      applyFilters();
+    }
+
+    function renderClasses(list) {
+      const grid = document.getElementById('classesGrid');
+      if (list.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:4rem;color:var(--muted)">
+          <div style="font-size:3rem;margin-bottom:1rem">🔍</div>
+          <div style="font-size:1.1rem;font-weight:600;margin-bottom:0.5rem">No classes found</div>
+          <div>Try adjusting your filters</div>
+        </div>`;
+        return;
+      }
+      grid.innerHTML = list.map(cls => `
+        <div class="class-card">
+          <div class="class-card-top" style="background:${cls.color}">
+            <span>${cls.age}</span>
+            <span>⭐ ${cls.rating} (${cls.reviews})</span>
+          </div>
+          <div class="class-card-body">
+            <div class="class-card-title">${cls.title}</div>
+            <div class="class-card-teacher">👨‍🏫 ${cls.teacher}</div>
+            <div class="class-card-meta">
+              <span>📍 ${cls.location}</span>
+            </div>
+            <div class="class-card-footer">
+              <div class="class-price">LKR ${cls.price.toLocaleString()}/mo</div>
+              <button class="class-enroll">Enroll Now</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleMenu() {
+      document.getElementById('mobileMenu').classList.toggle('open');
+    }
+
+    // Init
+    document.addEventListener('DOMContentLoaded', () => {
+      renderClasses(allClasses);
+
+      // Handle URL params from homepage search
+      const params = new URLSearchParams(window.location.search);
+      const q = params.get('q');
+      const loc = params.get('location');
+      const cat = params.get('cat');
+
+      if (loc) {
+        const locCheckbox = document.querySelector(`input[value="${loc}"]`);
+        if (locCheckbox) { locCheckbox.checked = true; applyFilters(); }
+      }
+      if (cat) {
+        const catCheckbox = document.querySelector(`input[value="${cat}"]`);
+        if (catCheckbox) { catCheckbox.checked = true; applyFilters(); }
+      }
+    });
+  </script>
+</body>
+</html>
